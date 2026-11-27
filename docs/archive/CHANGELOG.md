@@ -20,12 +20,26 @@
 
 | 版本 | 日期 | 摘要 | 变更文档 | commit 位置 |
 | --- | --- | --- | --- | --- |
+| v0.2.2 | 2026-11-27 | bugfix：「镭射晶格」放大为超大单环（frequency 0.3 + viewShift 0.4 几何保证：任何视角只露同一个圈的一段弧；仅 effect.json 调参） | [v0-2-2.md](version/v0-2-2.md) | tag `v0.2.2`（单提交，`git rev-parse v0.2.2^{commit}`） |
 | v0.2.1 | 2026-11-27 | bugfix：「镭射晶格」画面泛白 + 镭射圈过小；bloom 阈值 1.0 去白纱、screen→overlay + 中性灰 ramp、宽幅环带（仅 effect.json，旧包逐字节不变） | [v0-2-1.md](version/v0-2-1.md) | tag `v0.2.1`（单提交，`git rev-parse v0.2.1^{commit}`） |
 | v0.2.0 | 2026-11-27 | 中版本：新特效「镭射晶格」（移植 Blender 节点图 BV1UuLU6sEnB）；契约扩展 voronoi 场 + addX/knee 后处理（旧包逐字节不变） | [v0-2-0.md](version/v0-2-0.md) | tag `v0.2.0`（单提交，`git rev-parse v0.2.0^{commit}`） |
 | v0.1.2 | 2026-11-27 | bugfix：切特效后表面角色丢失（「模型缺少 web_front 材质」）；角色固化到 userData + 失败回滚 + CDP 切换回归测试 | [v0-1-2.md](version/v0-1-2.md) | tag `v0.1.2`（单提交，`git rev-parse v0.1.2^{commit}`） |
 | v0.1.1 | 2026-11-27 | bugfix：闪星函数数值字面量 `105.0.` 致全部 shader 编译失败（卡片空白）；补数值字面量回归测试 + 无头 Chrome 视觉验证 | [v0-1-1.md](version/v0-1-1.md) | tag `v0.1.1`（单提交，`git rev-parse v0.1.1^{commit}`） |
 | v0.1.0 | 2026-11-27 | 统一 viewer：模型 × 特效运行时解耦（effect.json → shader 编译）+ 契约文档与编译测试 | [v0-1-0.md](version/v0-1-0.md) | tag `v0.1.0`（单提交，`git rev-parse v0.1.0^{commit}`） |
 | v0.0.1 | 2026-11-27 | 架构整改：资产集 → 解耦模型流水线 + 唯一 demo；建立版本回溯体系 | [v0-0-1.md](version/v0-0-1.md) | `2f9d129`（架构）+ tag `v0.0.1`（回溯体系） |
+
+## v0.2.2 — bugfix：「镭射晶格」放大为超大单环（任何视角只露一段弧）
+
+- **时间点**：2026-11-27 17:44 +08:00 — v0.2.2 提交（仅特效包调参 + 索引文案 + 文档同 commit，tag `v0.2.2`）。
+- **回溯文档**：[docs/archive/version/v0-2-2.md](version/v0-2-2.md)（六回溯点全文，含单环保证的几何推导）。
+- **git commit 信息**：“v0.2.2: 『镭射晶格』放大为超大单环（frequency 0.3 + viewShift 0.4，任何视角只露同一个圈的一段弧）”；
+  单提交版本，commit 位置以 tag 为锚：`git rev-parse v0.2.2^{commit}`。
+- **改动关键路径**：`effects/voronoi-laser/effect.json`（field/ramp/opacity/edge 调参）·
+  `effects/index.json`（description 同步）· `docs/archive/version/v0-2-2.md`（新增）· 本日志。
+  **compile.js / viewer / 测试代码零改动**；旧 5 包 GLSL 逐字节不变。
+- **验证**：编译测试 **33/33**；切换测试 **22/22**；无头 Chrome 四截图（mega-diancie 正面 / yaw45·pitch30 /
+  yaw−45·pitch−30、mecha-koi）均只有一条宽弧，极限倾角不出现第二环。
+- **推送**：`origin/main` + tag → https://github.com/Escapeey/HoloForge（超时需 VPN；v0.2.1 同待推）。
 
 ## v0.2.1 — bugfix：「镭射晶格」画面泛白 + 镭射圈过小
 
