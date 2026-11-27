@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "cyber-neon",
+  "name": "赛博霓虹",
+  "nameEn": "Cyber Neon",
+  "description": "青 → 紫 → 品红的横向霓虹扫描，滤色叠加，网格辉光与发光文字。",
+  "order": 3,
+  "intensity": {"label": "FOIL", "default": 0.65, "min": 0, "max": 1.2, "format": "percent"},
+  "foil": {
+    "field": {"type": "wave", "direction": [0, 1], "frequency": 1.6, "warp": {"amount": 3, "scale": 6}, "viewShift": 1.2},
+    "phase": {"stretch": 0.5, "noiseScale": 8, "noiseAmount": 0.25, "offset": 0},
+    "ramp": [[0, "#00e5ff"], [0.33, "#7a5cff"], [0.66, "#ff2fd6"], [1, "#9bffec"]],
+    "blend": "screen",
+    "opacity": {"subject": 0.3, "background": 0.34, "frame": 0.4}
+  },
+  "text": {"mode": "glow", "foil": 0.3, "glow": 0.35, "color": "#9ffff2"},
+  "glints": [
+    {"type": "sweep", "dir": [0, 1], "viewShift": [0, 2.2], "sharpness": 40, "gain": 0.35, "tint": "#ffffff"},
+    {"type": "pattern", "shape": "grid", "scale": 14, "color": "#37f5ff", "gain": 0.22, "space": "background"},
+    {"type": "sparkle", "color": "#ff8af0", "density": 70, "threshold": 0.93, "gain": 0.9, "maskSubject": 0.6}
+  ],
+  "edge": {"base": "#080d14", "foilMix": 0.75, "foilMixGain": 0.25, "shade": [1, 0.05], "source": "field"},
+  "back": {
+    "paper": "#070a12",
+    "ink": "#c9fbff",
+    "pattern": {"type": "grid", "scale": 26, "amount": 0.5, "color": "#37f5ff"},
+    "border": {"at": 0.455, "color": "foil", "level": 0.9},
+    "sheen": 0.12
+  },
+  "gold": "#5fe8f5",
+  "bloom": {"strength": 0.38, "radius": 0.5, "threshold": 0.9}
+}

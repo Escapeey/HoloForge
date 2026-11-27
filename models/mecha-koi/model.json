@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "mecha-koi",
+  "title": "机械锦鲤",
+  "subtitle": "机甲 · 传说",
+  "technique": "流光溢彩",
+  "tagline": "七色镭射 · 随光而变",
+  "edition": "001 / 001",
+  "collection": "HOLO CARD STUDIO · 试机典藏",
+  "description": "环境自检占位美术，验证全息镭射流水线端到端可用。",
+  "order": 2,
+  "geometry": {
+    "file": "card.glb",
+    "width": 6.3,
+    "height": 9.45,
+    "thickness": 0.045,
+    "radius": 0.2
+  },
+  "roles": [
+    "web_front",
+    "web_edge",
+    "web_back",
+    "web_gold"
+  ],
+  "layers": {
+    "subject": "layers/subject.png",
+    "background": "layers/background.png",
+    "text": "layers/text.png",
+    "lineart": "layers/lineart.png",
+    "back": "layers/back.png"
+  },
+  "backPrint": true,
+  "size": [
+    1024,
+    1536
+  ],
+  "parallax": {
+    "subjectScale": 1.25,
+    "subjectDepth": 0.4,
+    "backgroundDepth": -0.25
+  },
+  "safeArea": {
+    "scale": 1.12,
+    "offset": [
+      -0.06,
+      -0.085
+    ]
+  }
+}

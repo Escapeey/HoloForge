@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "cyber-cat",
+  "order": 3,
+  "title": "赛博猫咪",
+  "subtitle": "机械义体 · 夜行",
+  "technique": "霓虹潜行",
+  "tagline": "雨夜巡游 · 编号 007",
+  "edition": "007 / 007",
+  "collection": "HOLO CARD STUDIO · 资产集示例",
+  "description": "一套资产（主体、线稿、背景、边框）直接生成的示例卡，文字由流水线排版。",
+  "parallax": { "subjectScale": 1.12, "subjectDepth": 0.4, "backgroundDepth": -0.25 },
+  "safeArea": { "scale": 1, "offset": [0, 0] }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "antique-gold",
+  "name": "古金",
+  "nameEn": "Antique Gold",
+  "description": "低对比的琥珀金涟漪，像旧铜箔一样温润，只有一道宽扫光。",
+  "order": 5,
+  "intensity": {"label": "FOIL", "default": 0.65, "min": 0, "max": 1.2, "format": "percent"},
+  "foil": {
+    "field": {"type": "ripple", "center": [0.5, 0.5], "frequency": 0.5, "warp": {"amount": 12, "scale": 1.8}, "viewShift": 1.2},
+    "phase": {"stretch": 0.7, "noiseScale": 2.5, "noiseAmount": 0.3, "offset": 0},
+    "ramp": [[0, "#5a3a12"], [0.3, "#c98a2e"], [0.6, "#f6e3a1"], [0.85, "#b5781f"], [1, "#3d2408"]],
+    "blend": "softLight",
+    "opacity": {"subject": 0.3, "background": 0.38, "frame": 0.38}
+  },
+  "text": {"mode": "print"},
+  "glints": [
+    {"type": "sweep", "dir": [0.94, -0.34], "viewShift": [1.2, 0.6], "sharpness": 6, "gain": 0.2, "tint": "foil"}
+  ],
+  "edge": {"base": "#52330f", "foilMix": 0.6, "foilMixGain": 0.1, "shade": [0.9, 0.12], "source": "foil"},
+  "back": {
+    "paper": "#efe3c8",
+    "ink": "#3a2a12",
+    "pattern": {"type": "filigree", "scale": 120, "aspect": [1, 1.5], "warp": 4, "warpScale": 15, "amount": 0.25, "color": "#8a6a2a"},
+    "border": {"at": 0.455, "color": "#8a6a2a", "level": 0.8},
+    "sheen": 0.05
+  },
+  "gold": "#c9a24a",
+  "bloom": {"strength": 0.14, "radius": 0.35, "threshold": 1}
+}

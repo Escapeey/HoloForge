@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "models": [
+    {
+      "id": "mega-diancie",
+      "title": "超级蒂安希",
+      "subtitle": "宝可梦 · 蒂安希超级进化",
+      "edition": "001 / 001",
+      "collection": "宝可梦全息典藏",
+      "order": 1
+    },
+    {
+      "id": "mecha-koi",
+      "title": "机械锦鲤",
+      "subtitle": "机甲 · 传说",
+      "edition": "001 / 001",
+      "collection": "HOLO CARD STUDIO · 试机典藏",
+      "order": 2
+    },
+    {
+      "id": "cyber-cat",
+      "title": "赛博猫咪",
+      "subtitle": "机械义体 · 夜行",
+      "edition": "007 / 007",
+      "collection": "HOLO CARD STUDIO · 资产集示例",
+      "order": 3
+    }
+  ]
+}

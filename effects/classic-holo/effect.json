@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "classic-holo",
+  "name": "经典镭射",
+  "nameEn": "Classic Holo",
+  "description": "粉 → 黄 → 蓝 → 白的镭射条带，配扫光、线描辉光与背景闪星。与原版 viewer 逐像素对齐。",
+  "order": 1,
+  "intensity": {"label": "FOIL", "default": 0.65, "min": 0, "max": 1.2, "format": "percent"},
+  "foil": {
+    "field": {"type": "wave", "direction": [0.848, -0.53], "frequency": 0.55, "warp": {"amount": 7, "scale": 1.5}, "viewShift": 2.4},
+    "phase": {"stretch": 0.8, "noiseScale": 5, "noiseAmount": 0.12, "offset": 0},
+    "ramp": [[0, [1, 0.32, 0.62]], [0.35, [1, 0.85, 0.32]], [0.7, [0.22, 0.62, 1]], [1, [1, 1, 1]]],
+    "blend": "overlay",
+    "opacity": {"subject": 0.28, "background": 0.36, "frame": 0.36}
+  },
+  "text": {"mode": "print"},
+  "glints": [
+    {"type": "sweep", "dir": [0.83, 0.35], "viewShift": [1.8, 0.9], "sharpness": 12, "gain": 0.28, "tint": "foil"},
+    {"type": "lineGlow", "color": [1, 0.94, 0.78], "range": [0.06, 0.25], "gain": 0.22, "follows": "sweep"},
+    {"type": "sparkle", "color": [0.66, 0.86, 1], "density": 105, "threshold": 0.9, "gain": 0.65, "maskSubject": 0.7}
+  ],
+  "edge": {"base": [0.55, 0.34, 0.1], "foilMix": 0.65, "foilMixGain": 0.2, "shade": [0.8, 0.14], "source": "field"},
+  "back": {"paper": [0.9433, 0.944, 0.9452], "ink": [0.03922, 0.03922, 0.03922], "sheen": 0},
+  "gold": "#bfa26b",
+  "bloom": {"strength": 0.18, "radius": 0.35, "threshold": 1}
+}

@@ -1,0 +1,28 @@
+# 本地工具链与临时产物：不入库
+tools/blender-*/
+tools/Blender.app/
+tools/*.zip
+tools/*.tar.xz
+tools/*.dmg
+tools/*.sha256
+tools/blender-config/
+
+# 构建临时产物：pipeline/build.py 重新生成（card.blend、渲染图、校验报告）
+assets/*/build/
+
+# 整改前的旧版资料：仅本地保留
+_archive/
+
+# 本地 HTTPS 开发证书（含私钥，绝不入库）
+demo/certs/
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

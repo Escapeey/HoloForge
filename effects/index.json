@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "effects": [
+    {
+      "id": "classic-holo",
+      "name": "经典镭射",
+      "nameEn": "Classic Holo",
+      "description": "粉 → 黄 → 蓝 → 白的镭射条带，配扫光、线描辉光与背景闪星。与原版 viewer 逐像素对齐。",
+      "order": 1
+    },
+    {
+      "id": "pink-diamond",
+      "name": "粉钻",
+      "nameEn": "Pink Diamond",
+      "description": "以卡面中心荡开的钻粉涟漪，柔光叠加，白色细闪。",
+      "order": 2
+    },
+    {
+      "id": "cyber-neon",
+      "name": "赛博霓虹",
+      "nameEn": "Cyber Neon",
+      "description": "青 → 紫 → 品红的横向霓虹扫描，滤色叠加，网格辉光与发光文字。",
+      "order": 3
+    },
+    {
+      "id": "emerald-aurora",
+      "name": "翡翠极光",
+      "nameEn": "Emerald Aurora",
+      "description": "缓慢流动的翡翠色噪波，像极光一样漫过卡面，金色线描辉光。",
+      "order": 4
+    },
+    {
+      "id": "antique-gold",
+      "name": "古金",
+      "nameEn": "Antique Gold",
+      "description": "低对比的琥珀金涟漪，像旧铜箔一样温润，只有一道宽扫光。",
+      "order": 5
+    }
+  ]
+}

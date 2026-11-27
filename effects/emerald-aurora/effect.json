@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "emerald-aurora",
+  "name": "翡翠极光",
+  "nameEn": "Emerald Aurora",
+  "description": "缓慢流动的翡翠色噪波，像极光一样漫过卡面，金色线描辉光。",
+  "order": 4,
+  "intensity": {"label": "FOIL", "default": 0.65, "min": 0, "max": 1.2, "format": "percent"},
+  "foil": {
+    "field": {"type": "noise", "frequency": 1.6, "warp": {"amount": 0, "scale": 1}, "viewShift": 2.2},
+    "phase": {"stretch": 1.6, "noiseScale": 6, "noiseAmount": 0.1, "offset": 0},
+    "ramp": [[0, "#0b6b4f"], [0.3, "#39e6a5"], [0.6, "#b8f5d0"], [0.82, "#f3d27a"], [1, "#fff7d6"]],
+    "blend": "overlay",
+    "opacity": {"subject": 0.3, "background": 0.4, "frame": 0.4}
+  },
+  "text": {"mode": "foil", "foil": 0.5},
+  "glints": [
+    {"type": "sweep", "dir": [-0.7, 0.7], "viewShift": [1.6, 0.8], "sharpness": 10, "gain": 0.24, "tint": "foil"},
+    {"type": "lineGlow", "color": "#ffe9a8", "range": [0.06, 0.25], "gain": 0.2, "follows": "sweep"},
+    {"type": "sparkle", "color": "#d9ffe8", "density": 90, "threshold": 0.9, "gain": 0.7, "maskSubject": 0.6}
+  ],
+  "edge": {"base": "#0d4d33", "foilMix": 0.7, "foilMixGain": 0.2, "shade": [0.85, 0.16], "source": "field"},
+  "back": {
+    "paper": "#06231b",
+    "ink": "#d9f7e6",
+    "pattern": {"type": "filigree", "scale": 80, "aspect": [1, 1.5], "warp": 4, "warpScale": 15, "amount": 0.4, "color": "#f3d27a"},
+    "border": {"at": 0.46, "color": "#f3d27a", "level": 0.8},
+    "sheen": 0.1
+  },
+  "gold": "#d8c27a",
+  "bloom": {"strength": 0.22, "radius": 0.42, "threshold": 0.95}
+}

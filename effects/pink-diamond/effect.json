@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "pink-diamond",
+  "name": "粉钻",
+  "nameEn": "Pink Diamond",
+  "description": "以卡面中心荡开的钻粉涟漪，柔光叠加，白色细闪。",
+  "order": 2,
+  "intensity": {"label": "FOIL", "default": 0.65, "min": 0, "max": 1.2, "format": "percent"},
+  "foil": {
+    "field": {"type": "ripple", "center": [0.5, 0.42], "frequency": 0.9, "warp": {"amount": 6, "scale": 2}, "viewShift": 1.5},
+    "phase": {"stretch": 0.6, "noiseScale": 3.5, "noiseAmount": 0.2, "offset": 0},
+    "ramp": [[0, "#ffd9ea"], [0.28, "#fff6f9"], [0.55, "#f6b4d4"], [0.8, "#d9c4ff"], [1, "#ffe9c9"]],
+    "blend": "softLight",
+    "opacity": {"subject": 0.32, "background": 0.42, "frame": 0.4}
+  },
+  "text": {"mode": "foil", "foil": 0.45},
+  "glints": [
+    {"type": "sweep", "dir": [0.6, 0.8], "viewShift": [1.4, 1.1], "sharpness": 18, "gain": 0.2, "tint": "#ffffff"},
+    {"type": "lineGlow", "color": "#fff0f6", "range": [0.05, 0.22], "gain": 0.12, "follows": "sweep"},
+    {"type": "sparkle", "color": "#ffffff", "density": 150, "threshold": 0.84, "gain": 0.8, "maskSubject": 0.4}
+  ],
+  "edge": {"base": "#804d5c", "foilMix": 0.7, "foilMixGain": 0.15, "shade": [0.85, 0.18], "source": "foil"},
+  "back": {
+    "paper": "#f3dbe6",
+    "ink": "#7a3b5c",
+    "pattern": {"type": "filigree", "scale": 90, "aspect": [1, 1.5], "warp": 5, "warpScale": 12, "amount": 0.3, "color": "#ffffff"},
+    "border": {"at": 0.455, "color": "foil", "level": 0.7},
+    "sheen": 0.1
+  },
+  "gold": "#d8b7a0",
+  "bloom": {"strength": 0.2, "radius": 0.4, "threshold": 0.95}
+}
