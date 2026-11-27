@@ -28,7 +28,7 @@ assets/<id>/                 pipeline/                     models/<id>/
 | `effects/` | 特效包：纯数据 `effect.json` + `index.json` | ✅ |
 | `demo/` | 唯一演示入口：统一 viewer（选模型 × 选特效）+ 静态服务 + 实时索引（见 `demo/README.md`） | ✅（`certs/`、`node_modules/` 除外） |
 | `docs/` | 契约与架构文档；`archive/` 版本回溯（CHANGELOG.md + version/vX-Y-Z.md，约定见 CHANGELOG 头部） | ✅ |
-| `tests/` | 流水线测试 + 特效编译测试（`node tests/effects-compile.test.mjs`，纯 Node） | ✅ |
+| `tests/` | 特效编译测试（`effects-compile.test.mjs`，纯 Node）+ 模型×特效切换回归（`viewer-switch.test.mjs`，CDP 驱动无头 Chrome，无 Chrome 自动跳过） | ✅ |
 | `tools/` | 本地便携 Blender（`--download-blender` 自动安装，SHA-256 校验） | ❌ 约 1.3 GB，不入库 |
 | `_archive/` | 整改前的旧版 demo 与一次性脚本，仅本地保留 | ❌ |
 

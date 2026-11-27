@@ -48,23 +48,36 @@ function makeDummy(rgba) {
 
 // ---------- 特效 ----------
 
+// 特效的 bloom 与强度滑杆由特效包定义（label/min/max/default/format）
+function applyEffectUI(c) {
+  bloomPass.strength = c.bloom.strength;
+  bloomPass.radius = c.bloom.radius;
+  bloomPass.threshold = c.bloom.threshold;
+  const it = c.intensity, slider = $('foil');
+  $('foil-label').textContent = it.label;
+  slider.min = it.min; slider.max = it.max; slider.value = it.default;
+  updateFoilOutput();
+}
+
 async function loadEffect(id) {
   const json = await fetchJSON(`/effects/${id}/effect.json`);
   if (json.id !== id) throw Error(`effect.json 的 id "${json.id}" 与文件夹 "${id}" 不一致`);
   const compiled = compileEffect(json); // 校验失败会抛 EffectError（.errors 逐条原因）
+  const prev = effect;
   effect = {id, json, compiled};
-  bloomPass.strength = compiled.bloom.strength;
-  bloomPass.radius = compiled.bloom.radius;
-  bloomPass.threshold = compiled.bloom.threshold;
-  // 强度滑杆由特效包定义（label/min/max/default/format）
-  const it = compiled.intensity, slider = $('foil');
-  $('foil-label').textContent = it.label;
-  slider.min = it.min; slider.max = it.max; slider.value = it.default;
-  updateFoilOutput();
+  applyEffectUI(compiled);
+  if (model) {
+    try { rebuildMaterials(); }
+    catch (err) {
+      // 绑定失败回滚到旧特效：画面、滑杆、下拉框保持一致，不留半坏状态（v0.1.2）
+      effect = prev;
+      if (prev) { applyEffectUI(prev.compiled); rebuildMaterials(); }
+      throw err;
+    }
+  }
   $('effect-name').textContent = compiled.name + (compiled.nameEn ? ' · ' + compiled.nameEn : '');
   $('effect-desc').textContent = compiled.description;
   $('effect-select').value = id;
-  if (model) rebuildMaterials();
   updateHash();
 }
 
@@ -87,6 +100,13 @@ async function loadModel(id) {
   root = new THREE.Group();
   root.add(gltf.scene);
   scene.add(root);
+  // 表面角色属于模型，先固化到 mesh.userData：GLB 材质名只在首次绑定时可读，
+  // 之后 mesh.material 会被特效材质替换（v0.1.2：修复切特效后二次绑定读不到角色）。
+  gltf.scene.traverse(ob => {
+    if (!ob.isMesh) return;
+    const n = ob.material?.name;
+    ob.userData.surface = n === 'web_front' ? 'front' : n === 'web_back' ? 'back' : n === 'web_gold' ? 'gold' : 'edge';
+  });
   baseHalfH = (json.geometry?.height ?? 9.45) * 0.6;
   rebuildMaterials();
   // 视差与安全区属于"这张卡是什么"，随模型走
@@ -171,10 +191,10 @@ function rebuildMaterials() {
   face = null;
   model.gltf.scene.traverse(ob => {
     if (!ob.isMesh) return;
-    const role = ob.material?.name;
-    if (role === 'web_front') { ob.material = frontMat; face = ob; }
-    else if (role === 'web_back') ob.material = backMat;
-    else if (role === 'web_gold') ob.material = goldMat;
+    const role = ob.userData.surface; // loadModel 时从 GLB 材质名固化，切特效不丢失
+    if (role === 'front') { ob.material = frontMat; face = ob; }
+    else if (role === 'back') ob.material = backMat;
+    else if (role === 'gold') ob.material = goldMat;
     else ob.material = edgeMat;
   });
   if (!face) throw Error('模型缺少 web_front 材质（表面角色契约见 docs/architecture.md）');
@@ -393,7 +413,7 @@ function setupControls() {
     catch (err) {
       console.error(err);
       $('effect-select').value = effect?.id ?? '';
-      pickNote('特效编译失败：' + (err.errors ? err.errors.join('；') : err.message));
+      pickNote(err.errors ? '特效编译失败：' + err.errors.join('；') : '特效切换失败：' + err.message);
     }
   });
 }

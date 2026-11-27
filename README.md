@@ -21,7 +21,7 @@ holoforge/
 ├── effects/          # 特效包：经典镭射 / 粉钻 / 赛博霓虹 / 翡翠极光 / 古金 + index.json
 ├── demo/             # 唯一演示入口：统一 viewer（选模型 × 选特效）+ 静态服务 + 实时索引
 ├── docs/             # 契约（card-json / effect-json）与架构 + archive/（版本回溯）
-├── tests/            # 流水线测试 + 特效编译测试（node tests/effects-compile.test.mjs）
+├── tests/            # 特效编译测试（纯 Node）+ 模型×特效切换回归（无头 Chrome，自动跳过无 Chrome 环境）
 └── tools/            # 本地便携 Blender（自动下载，不入库）
 ```
 

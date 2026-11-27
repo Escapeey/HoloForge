@@ -20,9 +20,20 @@
 
 | 版本 | 日期 | 摘要 | 变更文档 | commit 位置 |
 | --- | --- | --- | --- | --- |
+| v0.1.2 | 2026-11-27 | bugfix：切特效后表面角色丢失（「模型缺少 web_front 材质」）；角色固化到 userData + 失败回滚 + CDP 切换回归测试 | [v0-1-2.md](version/v0-1-2.md) | tag `v0.1.2`（单提交，`git rev-parse v0.1.2^{commit}`） |
 | v0.1.1 | 2026-11-27 | bugfix：闪星函数数值字面量 `105.0.` 致全部 shader 编译失败（卡片空白）；补数值字面量回归测试 + 无头 Chrome 视觉验证 | [v0-1-1.md](version/v0-1-1.md) | tag `v0.1.1`（单提交，`git rev-parse v0.1.1^{commit}`） |
 | v0.1.0 | 2026-11-27 | 统一 viewer：模型 × 特效运行时解耦（effect.json → shader 编译）+ 契约文档与编译测试 | [v0-1-0.md](version/v0-1-0.md) | tag `v0.1.0`（单提交，`git rev-parse v0.1.0^{commit}`） |
 | v0.0.1 | 2026-11-27 | 架构整改：资产集 → 解耦模型流水线 + 唯一 demo；建立版本回溯体系 | [v0-0-1.md](version/v0-0-1.md) | `2f9d129`（架构）+ tag `v0.0.1`（回溯体系） |
+
+## v0.1.2 — bugfix：切特效后表面角色丢失（「模型缺少 web_front 材质」）
+
+- **时间点**：2026-11-27 10:55 +08:00 — v0.1.2 提交（修复 + 切换回归测试 + 文档同 commit，tag `v0.1.2`）。
+- **回溯文档**：[docs/archive/version/v0-1-2.md](version/v0-1-2.md)（六回溯点全文）。
+- **git commit 信息**：“v0.1.2: 修复切特效后表面角色丢失（『模型缺少 web_front 材质』）”；
+  单提交版本，commit 位置以 tag 为锚：`git rev-parse v0.1.2^{commit}`。
+- **改动关键路径**：`demo/src/main.js`（userData.surface 固化 + 回滚 + 文案）· `tests/viewer-switch.test.mjs`（新增，CDP 驱动无头 Chrome 的切换矩阵）· `README.md` · `demo/README.md` · `docs/architecture.md`（同步）· `docs/archive/version/v0-1-2.md`（新增）· 本日志。
+- **验证**：修复前切换测试复现用户报错（11 失败）；修复后切换测试 **19/19**（3 模型 × 5 特效 + 模型切换，无 shader 错误）、编译测试 25/25、`node --check` 通过。
+- **推送**：`origin/main` + tag → https://github.com/Escapeey/HoloForge（超时需 VPN）。
 
 ## v0.1.1 — bugfix：闪星函数字面量致 shader 编译失败（卡片空白）
 
