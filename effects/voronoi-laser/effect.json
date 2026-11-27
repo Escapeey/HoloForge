@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "voronoi-laser",
+  "name": "镭射晶格",
+  "nameEn": "Voronoi Laser",
+  "description": "沃罗诺伊晶格距离场叠 X 向渐变，经掩码整形映出蓝→绿→品红的窄带镭射，滤色半透叠加与强辉光。移植自 Blender 节点图（BV1UuLU6sEnB）。",
+  "order": 6,
+  "intensity": {"label": "FOIL", "default": 0.7, "min": 0, "max": 1.2, "format": "percent"},
+  "foil": {
+    "field": {"type": "voronoi", "frequency": 2.5, "randomness": 0, "smooth": 0.45, "viewShift": 1.5, "addX": 0.5, "knee": 0.619},
+    "phase": {"stretch": 1, "noiseScale": 5, "noiseAmount": 0, "offset": 0},
+    "ramp": [[0, "#000000"], [0.48, "#000000"], [0.53, "#003dff"], [0.62, "#70ff58"], [0.713, "#d8254b"], [0.75, "#000000"], [1, "#000000"]],
+    "blend": "screen",
+    "opacity": {"subject": 0.5, "background": 0.5, "frame": 0.5}
+  },
+  "text": {"mode": "foil", "foil": 0.5},
+  "glints": [
+    {"type": "sweep", "dir": [0.83, 0.35], "viewShift": [1.8, 0.9], "sharpness": 16, "gain": 0.3, "tint": "foil"},
+    {"type": "sparkle", "color": "#bfe6ff", "density": 120, "threshold": 0.88, "gain": 0.5, "maskSubject": 0.6}
+  ],
+  "edge": {"base": "#8a93a6", "foilMix": 0.7, "foilMixGain": 0.2, "shade": [0.85, 0.16], "source": "field"},
+  "back": {
+    "paper": "#eef1f5",
+    "ink": "#1a2233",
+    "pattern": {"type": "grid", "scale": 60, "amount": 0.18, "color": "#ffffff"},
+    "border": {"at": 0.455, "color": "foil", "level": 0.7},
+    "sheen": 0.15
+  },
+  "gold": "#bfa26b",
+  "bloom": {"strength": 0.5, "radius": 0.5, "threshold": 0.8}
+}

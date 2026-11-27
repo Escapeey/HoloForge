@@ -35,6 +35,13 @@
       "nameEn": "Antique Gold",
       "description": "低对比的琥珀金涟漪，像旧铜箔一样温润，只有一道宽扫光。",
       "order": 5
+    },
+    {
+      "id": "voronoi-laser",
+      "name": "镭射晶格",
+      "nameEn": "Voronoi Laser",
+      "description": "沃罗诺伊晶格距离场叠 X 向渐变，经掩码整形映出蓝→绿→品红的窄带镭射，滤色半透叠加与强辉光。移植自 Blender 节点图（BV1UuLU6sEnB）。",
+      "order": 6
     }
   ]
 }

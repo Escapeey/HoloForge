@@ -37,7 +37,7 @@ export function parseColor(v, where, errors) {
 
 const KNOWN_TOP = ['schema', 'id', 'name', 'nameEn', 'description', 'order', 'intensity',
   'foil', 'text', 'glints', 'edge', 'back', 'gold', 'bloom'];
-const FIELD_TYPES = ['wave', 'ripple', 'noise'];
+const FIELD_TYPES = ['wave', 'ripple', 'noise', 'voronoi'];
 const BLENDS = ['overlay', 'screen', 'softLight'];
 const TEXT_MODES = ['print', 'foil', 'glow'];
 const GLINT_TYPES = ['sweep', 'lineGlow', 'sparkle', 'pattern'];
@@ -106,6 +106,13 @@ function normalize(raw) {
       amount: num(warp.amount, 'foil.field.warp.amount', 0, v => v >= 0),
       scale: num(warp.scale, 'foil.field.warp.scale', 1, v => v > 0),
     },
+    // voronoi 专用：randomness 0=规则晶格（节点图随机性 0）；smooth 平滑最小半径（晶格单位分数）
+    randomness: num(field.randomness, 'foil.field.randomness', 0, v => inRange(v, 0, 1)),
+    smooth: num(field.smooth, 'foil.field.smooth', 0, v => inRange(v, 0, 1)),
+    // 通用场后处理（对应节点图 相加+钳制 → B-样条掩码渐变）：
+    // addX 叠加 X 向线性渐变后钳制到 [0,1]；knee 为掩码白点拐点，smoothstep(0,knee,·) 整形
+    addX: num(field.addX, 'foil.field.addX', 0),
+    knee: field.knee === undefined ? 0 : num(field.knee, 'foil.field.knee', 0, v => v > 0 && v <= 1),
   };
   if (field.frequency === undefined) errors.push('foil.field.frequency: 必填（>0）');
   if (ftype === 'wave' && field.direction === undefined) errors.push('foil.field.direction: wave 场必填');
@@ -334,13 +341,40 @@ function rampGLSL(stops) {
   return out.join('');
 }
 
+// voronoi F1 欧氏距离场：randomness 0=规则晶格（特征点在晶格中心），>0 哈希抖动。
+// smooth>0 用平滑最小（smooth-min）让晶格圆润；输出归一化到 [0,1]（除以中心到角距 √0.5）。
+// warp 扰动采样坐标。smooth-min 内联在循环里，避免在 field() 内嵌套函数定义（GLSL 不允许）。
+function voronoiGLSL(fd) {
+  const warp = fd.warp.amount > 0
+    ? `+${f(fd.warp.amount)}*vec2(noise(a*${f(fd.warp.scale)}),noise(a*${f(fd.warp.scale)}+7.31))`
+    : '';
+  const combine = fd.smooth > 0
+    ? `float h=clamp(.5+.5*(nd-d)/${f(fd.smooth)},0.,1.);d=mix(nd,d,h)-${f(fd.smooth)}*h*(1.-h);`
+    : 'd=min(d,nd);';
+  const pre = `vec2 q=a*${f(fd.frequency)}${warp};vec2 id=floor(q),fr=fract(q);float d=9.;` +
+    'for(int y=-1;y<=1;y++){for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));' +
+    `vec2 o=mix(vec2(.5),vec2(hash(id+g),hash(id+g+43.3)),${f(fd.randomness)});` +
+    `float nd=length(g+o-fr);${combine}}}`;
+  return {pre, expr: 'clamp(d/0.7071,0.,1.)'};
+}
+
 function fieldGLSL(fd) {
   const a = `vec2 a=p+uView.xy*${f(fd.viewShift)};`;
   const w = `${f(fd.warp.amount)}*noise(a*${f(fd.warp.scale)})`;
-  if (fd.type === 'wave') return `float field(vec2 p){${a}return .5+.5*sin(dot(a,${v2(fd.direction)})*6.2831853*${f(fd.frequency)}+${w});}`;
-  if (fd.type === 'ripple') return `float field(vec2 p){${a}return .5+.5*sin(length(a-${v2(fd.center)})*6.2831853*${f(fd.frequency)}+${w});}`;
-  // noise：缓慢流动的极光场（uTime 漂移），warp 扰动采样坐标
-  return `float field(vec2 p){${a}vec2 q=a*${f(fd.frequency)}*3.+vec2(uTime*.05,uTime*.032);q+=${f(fd.warp.amount)}*.15*vec2(noise(a*${f(fd.warp.scale)}),noise(a*${f(fd.warp.scale)}+7.31));return clamp((noise(q)+.5*noise(q*2.17+3.7))/1.5,0.,1.);}`;
+  let pre = '', expr;
+  if (fd.type === 'wave') expr = `.5+.5*sin(dot(a,${v2(fd.direction)})*6.2831853*${f(fd.frequency)}+${w})`;
+  else if (fd.type === 'ripple') expr = `.5+.5*sin(length(a-${v2(fd.center)})*6.2831853*${f(fd.frequency)}+${w})`;
+  else if (fd.type === 'voronoi') ({pre, expr} = voronoiGLSL(fd));
+  else {
+    // noise：缓慢流动的极光场（uTime 漂移），warp 扰动采样坐标
+    pre = `vec2 q=a*${f(fd.frequency)}*3.+vec2(uTime*.05,uTime*.032);q+=${f(fd.warp.amount)}*.15*vec2(noise(a*${f(fd.warp.scale)}),noise(a*${f(fd.warp.scale)}+7.31));`;
+    expr = 'clamp((noise(q)+.5*noise(q*2.17+3.7))/1.5,0.,1.)';
+  }
+  // 通用后处理：addX（X 渐变叠加，钳制到 [0,1]）→ knee（smoothstep 掩码整形）。
+  // 缺省 addX=0/knee=0 时不生成任何额外代码——旧包输出逐字节不变。
+  if (fd.addX !== 0) expr = `clamp(${expr}+p.x*${f(fd.addX)},0.,1.)`;
+  if (fd.knee > 0) expr = `smoothstep(0.,${f(fd.knee)},${expr})`;
+  return `float field(vec2 p){${a}${pre}return ${expr};}`;
 }
 
 function starGLSL(name, density, threshold) {

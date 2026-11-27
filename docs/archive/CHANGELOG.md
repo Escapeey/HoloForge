@@ -20,10 +20,25 @@
 
 | 版本 | 日期 | 摘要 | 变更文档 | commit 位置 |
 | --- | --- | --- | --- | --- |
+| v0.2.0 | 2026-11-27 | 中版本：新特效「镭射晶格」（移植 Blender 节点图 BV1UuLU6sEnB）；契约扩展 voronoi 场 + addX/knee 后处理（旧包逐字节不变） | [v0-2-0.md](version/v0-2-0.md) | tag `v0.2.0`（单提交，`git rev-parse v0.2.0^{commit}`） |
 | v0.1.2 | 2026-11-27 | bugfix：切特效后表面角色丢失（「模型缺少 web_front 材质」）；角色固化到 userData + 失败回滚 + CDP 切换回归测试 | [v0-1-2.md](version/v0-1-2.md) | tag `v0.1.2`（单提交，`git rev-parse v0.1.2^{commit}`） |
 | v0.1.1 | 2026-11-27 | bugfix：闪星函数数值字面量 `105.0.` 致全部 shader 编译失败（卡片空白）；补数值字面量回归测试 + 无头 Chrome 视觉验证 | [v0-1-1.md](version/v0-1-1.md) | tag `v0.1.1`（单提交，`git rev-parse v0.1.1^{commit}`） |
 | v0.1.0 | 2026-11-27 | 统一 viewer：模型 × 特效运行时解耦（effect.json → shader 编译）+ 契约文档与编译测试 | [v0-1-0.md](version/v0-1-0.md) | tag `v0.1.0`（单提交，`git rev-parse v0.1.0^{commit}`） |
 | v0.0.1 | 2026-11-27 | 架构整改：资产集 → 解耦模型流水线 + 唯一 demo；建立版本回溯体系 | [v0-0-1.md](version/v0-0-1.md) | `2f9d129`（架构）+ tag `v0.0.1`（回溯体系） |
+
+## v0.2.0 — 中版本：新特效「镭射晶格」（移植 Blender 节点图 BV1UuLU6sEnB）
+
+- **时间点**：2026-11-27 11:50 +08:00 — v0.2.0 提交（契约扩展 + 新特效包 + 测试 + 文档同 commit，tag `v0.2.0`）。
+- **回溯文档**：[docs/archive/version/v0-2-0.md](version/v0-2-0.md)（六回溯点全文，含节点图→参数精确映射表与偏差表）。
+- **git commit 信息**：“v0.2.0: 新特效『镭射晶格』—— 移植 Blender 节点图（voronoi 场 + addX/knee 后处理）”；
+  单提交版本，commit 位置以 tag 为锚：`git rev-parse v0.2.0^{commit}`。
+- **改动关键路径**：`demo/src/effects/compile.js`（FIELD_TYPES + voronoiGLSL + fieldGLSL 后处理 + 4 参数归一化）·
+  `effects/voronoi-laser/effect.json`（新增）· `effects/index.json`（order 6）·
+  `tests/effects-compile.test.mjs`（25→33 项）· `docs/effect-json.md`（契约同步）·
+  `docs/archive/version/v0-2-0.md`（新增）· 本日志。
+- **验证**：编译测试 **33/33**；旧 5 包 GLSL 与 v0.1.2 **逐字节一致**；切换测试 **22/22**（3 模型 × 6 特效，无 shader 错误）；
+  无头 Chrome 视觉验证 cyber-cat（彩虹镭射环绕、主体可读）与 mega-diancie（正常渲染，浅色底 screen 提白属忠实特性）。
+- **推送**：`origin/main` + tag → https://github.com/Escapeey/HoloForge（超时需 VPN）。
 
 ## v0.1.2 — bugfix：切特效后表面角色丢失（「模型缺少 web_front 材质」）
 

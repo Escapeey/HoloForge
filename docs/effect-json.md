@@ -54,9 +54,19 @@ viewer 拒绝切换并回退选择器。
 ```
 
 - `field.type`：`wave`（条纹，`direction` 必填）/ `ripple`（涟漪，`center` 默认 `[0.5,0.5]`）/
-  `noise`（随 uTime 缓慢流动的极光场）。`frequency` 必填且 >0。
+  `noise`（随 uTime 缓慢流动的极光场）/ `voronoi`（沃罗诺伊晶格 F1 欧氏距离场，见下）。
+  `frequency` 必填且 >0（voronoi 下即晶格密度，越大格子越密）。
 - `field.warp`：噪波扰动，`amount` ≥0（默认 0）、`scale` >0（默认 1）。
 - `field.viewShift` ≥0（默认 0）：视角移动时场的平移量（镭射"随角度流动"的关键）。
+- `field.randomness` ∈ [0,1]（默认 0，**仅 voronoi**）：晶格特征点抖动。0 = 规则方格（特征点落在格中心），
+  1 = 完全随机。移植自 Blender Voronoi 节点的 Randomness。
+- `field.smooth` ∈ [0,1]（默认 0，**仅 voronoi**）：平滑最小半径（晶格单位分数）。0 = 硬 `min`（锐利晶格边界），
+  >0 用 smooth-min 把相邻格距离柔化过渡，得到圆润的"细胞"轮廓。
+- `field.addX`（任意有限值，默认 0，**通用后处理**）：在场值上叠加 X 向线性渐变 `p.x × addX` 后钳制到 [0,1]。
+  对应节点图「Distance + Separate XYZ.X → Add（钳制）」。默认 0 不生成任何额外代码。
+- `field.knee` ∈ (0,1]（缺省关闭，**通用后处理**）：掩码拐点，对叠加后的场值做 `smoothstep(0, knee, ·)` 整形，
+  对应节点图第一道 ColorRamp（B-样条 黑@0 → 白@拐点）。缺省（不写）不生成代码；显式写 0 会报错（须 >0）。
+  `addX`/`knee` 默认值保证旧特效包编译产物逐字节不变。
 - `phase`：场值 → 色带相位。`stretch` >0（默认 0.8）、`noiseScale` >0（默认 5）、
   `noiseAmount` ≥0（默认 0.12）、`offset`（默认 0）。
 - `ramp`：≥2 个 `[stop,color]`；stop 严格升序、首 0 尾 1；相位对 1 取模后分段线性插值。

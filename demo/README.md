@@ -55,6 +55,6 @@ demo/
 
 - 编译测试（不依赖浏览器）：`node tests/effects-compile.test.mjs`；
 - 切换回归（v0.1.2 起）：`node tests/viewer-switch.test.mjs` —— 自起服务与无头 Chrome，
-  真实切换 3 模型 × 5 特效并断言绑定成功；需要系统 Chrome 与 Node ≥ 22，找不到 Chrome 自动跳过。
+  真实切换 3 模型 × 6 特效并断言绑定成功；需要系统 Chrome 与 Node ≥ 22，找不到 Chrome 自动跳过。
 旧版单卡 viewer 已移入仓库根的 `_archive/`（仅本地保留），其 shader 数学被移植进
 compile.js，classic-holo 包与原版逐像素对齐。

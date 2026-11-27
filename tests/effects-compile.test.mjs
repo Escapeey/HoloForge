@@ -102,6 +102,36 @@ mustFail('缺少 back.paper', r => { delete r.back.paper; });
 mustFail('border.at 越界', r => { r.back.border = {at: 0.9, color: 'foil', level: 0.8}; });
 mustFail('非法 id', r => { r.id = 'Bad_ID'; }, 'id');
 
+console.log('voronoi 场与通用后处理：');
+check('voronoi 含晶格距离循环与归一化', () => {
+  const raw = clone();
+  raw.foil.field = {type: 'voronoi', frequency: 3, randomness: 0, smooth: 0.4};
+  const c = compileEffect(raw);
+  assert(c.front.includes('floor(q)'), 'voronoi 缺少晶格取整');
+  assert(c.front.includes('0.7071'), 'voronoi 缺少归一化常数');
+  assert(c.front.includes('mix(nd,d,h)'), 'smooth>0 缺少平滑最小');
+  for (const k of ['vertex', 'front', 'edge', 'back']) glslSanity(`voronoi.${k}`, c[k]);
+});
+check('addX/knee 生成钳制叠加与 smoothstep 掩码', () => {
+  const raw = clone();
+  raw.foil.field = {type: 'voronoi', frequency: 3, addX: 1, knee: 0.619};
+  const c = compileEffect(raw);
+  assert(c.front.includes('p.x*1.0'), 'addX 缺少 X 渐变叠加');
+  assert(c.front.includes('smoothstep(0.,0.619,'), 'knee 缺少掩码整形');
+  for (const k of ['vertex', 'front', 'edge', 'back']) glslSanity(`postop.${k}`, c[k]);
+});
+check('缺省后处理不改变旧包输出（逐字节）', () => {
+  const a = compileEffect(clone());
+  const raw2 = clone();
+  raw2.foil.field.addX = 0; // knee 缺省（不写）；显式 addX=0 也须 no-op
+  const b = compileEffect(raw2);
+  assert(a.front === b.front && a.edge === b.edge && a.back === b.back, 'addX=0/缺省 knee 改变了旧包 GLSL');
+});
+mustFail('voronoi.randomness 越界', r => { r.foil.field.type = 'voronoi'; r.foil.field.randomness = 1.5; }, 'randomness');
+mustFail('voronoi.smooth 越界', r => { r.foil.field.type = 'voronoi'; r.foil.field.smooth = -0.1; }, 'smooth');
+mustFail('field.knee 越界', r => { r.foil.field.knee = 1.5; }, 'knee');
+mustFail('field.knee 为 0', r => { r.foil.field.knee = 0; }, 'knee');
+
 console.log('缺省与告警：');
 check('最小合法包补默认值', () => {
   const raw = clone();
