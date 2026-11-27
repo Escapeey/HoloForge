@@ -20,7 +20,7 @@ holoforge/
 ├── models/           # 输出：无特效模型 + index.json（已构建，随仓库分发）
 ├── effects/          # 特效包：经典镭射 / 粉钻 / 赛博霓虹 / 翡翠极光 / 古金 + index.json
 ├── demo/             # 唯一演示入口：静态服务 + 实时索引（viewer 搭建中，见 demo/README.md）
-├── docs/             # 契约与架构：card-json.md · architecture.md
+├── docs/             # 契约与架构 + archive/（版本回溯：CHANGELOG + 变更文档）
 ├── tests/            # 流水线测试
 └── tools/            # 本地便携 Blender（自动下载，不入库）
 ```

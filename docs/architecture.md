@@ -27,7 +27,7 @@ assets/<id>/                 pipeline/                     models/<id>/
 | `models/` | 输出：无特效模型（`card.glb` + `layers/` + `model.json`）+ `index.json` | ✅ 已构建的模型随仓库分发，demo 开箱即用 |
 | `effects/` | 特效包：纯数据 `effect.json` + `index.json` | ✅ |
 | `demo/` | 唯一演示入口：静态服务 + 实时索引（viewer 见 `demo/README.md`） | ✅（`certs/`、`node_modules/` 除外） |
-| `docs/` | 契约与架构文档 | ✅ |
+| `docs/` | 契约与架构文档；`archive/` 版本回溯（CHANGELOG.md + version/vX-Y-Z.md，约定见 CHANGELOG 头部） | ✅ |
 | `tests/` | 流水线测试 | ✅ |
 | `tools/` | 本地便携 Blender（`--download-blender` 自动安装，SHA-256 校验） | ❌ 约 1.3 GB，不入库 |
 | `_archive/` | 整改前的旧版 demo 与一次性脚本，仅本地保留 | ❌ |
