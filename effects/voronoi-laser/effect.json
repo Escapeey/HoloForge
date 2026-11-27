@@ -3,20 +3,20 @@
   "id": "voronoi-laser",
   "name": "镭射晶格",
   "nameEn": "Voronoi Laser",
-  "description": "沃罗诺伊晶格距离场叠 X 向渐变，经掩码整形映出蓝→绿→品红的窄带镭射，滤色半透叠加与强辉光。移植自 Blender 节点图（BV1UuLU6sEnB）。",
+  "description": "沃罗诺伊晶格距离场叠 X 向渐变，经掩码整形映出蓝→绿→品红的宽幅镭射环。中性灰 ramp + overlay 混色：环外恒等不扰画面，环内在亮底卡面也显饱和环色。移植自 Blender 节点图（BV1UuLU6sEnB），混色/环径/辉光按观感调校。",
   "order": 6,
   "intensity": {"label": "FOIL", "default": 0.7, "min": 0, "max": 1.2, "format": "percent"},
   "foil": {
-    "field": {"type": "voronoi", "frequency": 2.5, "randomness": 0, "smooth": 0.45, "viewShift": 1.5, "addX": 0.5, "knee": 0.619},
+    "field": {"type": "voronoi", "frequency": 2.2, "randomness": 0, "smooth": 0.5, "viewShift": 1.5, "addX": 0.2, "knee": 0.5},
     "phase": {"stretch": 1, "noiseScale": 5, "noiseAmount": 0, "offset": 0},
-    "ramp": [[0, "#000000"], [0.48, "#000000"], [0.53, "#003dff"], [0.62, "#70ff58"], [0.713, "#d8254b"], [0.75, "#000000"], [1, "#000000"]],
-    "blend": "screen",
-    "opacity": {"subject": 0.5, "background": 0.5, "frame": 0.5}
+    "ramp": [[0, "#808080"], [0.32, "#808080"], [0.4, "#003dff"], [0.55, "#70ff58"], [0.7, "#d8254b"], [0.82, "#808080"], [1, "#808080"]],
+    "blend": "overlay",
+    "opacity": {"subject": 0.6, "background": 0.65, "frame": 0.65}
   },
   "text": {"mode": "foil", "foil": 0.5},
   "glints": [
-    {"type": "sweep", "dir": [0.83, 0.35], "viewShift": [1.8, 0.9], "sharpness": 16, "gain": 0.3, "tint": "foil"},
-    {"type": "sparkle", "color": "#bfe6ff", "density": 120, "threshold": 0.88, "gain": 0.5, "maskSubject": 0.6}
+    {"type": "sweep", "dir": [0.83, 0.35], "viewShift": [1.8, 0.9], "sharpness": 16, "gain": 0.22, "tint": "foil"},
+    {"type": "sparkle", "color": "#bfe6ff", "density": 120, "threshold": 0.9, "gain": 0.35, "maskSubject": 0.6}
   ],
   "edge": {"base": "#8a93a6", "foilMix": 0.7, "foilMixGain": 0.2, "shade": [0.85, 0.16], "source": "field"},
   "back": {
@@ -27,5 +27,5 @@
     "sheen": 0.15
   },
   "gold": "#bfa26b",
-  "bloom": {"strength": 0.5, "radius": 0.5, "threshold": 0.8}
+  "bloom": {"strength": 0.22, "radius": 0.4, "threshold": 1.0}
 }

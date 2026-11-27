@@ -40,7 +40,7 @@
       "id": "voronoi-laser",
       "name": "镭射晶格",
       "nameEn": "Voronoi Laser",
-      "description": "沃罗诺伊晶格距离场叠 X 向渐变，经掩码整形映出蓝→绿→品红的窄带镭射，滤色半透叠加与强辉光。移植自 Blender 节点图（BV1UuLU6sEnB）。",
+      "description": "沃罗诺伊晶格距离场叠 X 向渐变，经掩码整形映出蓝→绿→品红的宽幅镭射环。中性灰 ramp + overlay 混色：环外恒等不扰画面，环内在亮底卡面也显饱和环色。移植自 Blender 节点图（BV1UuLU6sEnB），混色/环径/辉光按观感调校。",
       "order": 6
     }
   ]
