@@ -20,8 +20,19 @@
 
 | 版本 | 日期 | 摘要 | 变更文档 | commit 位置 |
 | --- | --- | --- | --- | --- |
+| v0.1.1 | 2026-11-27 | bugfix：闪星函数数值字面量 `105.0.` 致全部 shader 编译失败（卡片空白）；补数值字面量回归测试 + 无头 Chrome 视觉验证 | [v0-1-1.md](version/v0-1-1.md) | tag `v0.1.1`（单提交，`git rev-parse v0.1.1^{commit}`） |
 | v0.1.0 | 2026-11-27 | 统一 viewer：模型 × 特效运行时解耦（effect.json → shader 编译）+ 契约文档与编译测试 | [v0-1-0.md](version/v0-1-0.md) | tag `v0.1.0`（单提交，`git rev-parse v0.1.0^{commit}`） |
 | v0.0.1 | 2026-11-27 | 架构整改：资产集 → 解耦模型流水线 + 唯一 demo；建立版本回溯体系 | [v0-0-1.md](version/v0-0-1.md) | `2f9d129`（架构）+ tag `v0.0.1`（回溯体系） |
+
+## v0.1.1 — bugfix：闪星函数字面量致 shader 编译失败（卡片空白）
+
+- **时间点**：2026-11-27 10:40 +08:00 — v0.1.1 提交（修复 + 回归测试 + 文档同 commit，tag `v0.1.1`）。
+- **回溯文档**：[docs/archive/version/v0-1-1.md](version/v0-1-1.md)（六回溯点全文，含可复用的无头 Chrome 验证命令）。
+- **git commit 信息**：“v0.1.1: 修复闪星函数字面量 '105.0.' 致全部 shader 编译失败（卡片渲染空白）”；
+  单提交版本，commit 位置以 tag 为锚：`git rev-parse v0.1.1^{commit}`。
+- **改动关键路径**：`demo/src/effects/compile.js`（starGLSL 删多余 `.`，1 行）· `tests/effects-compile.test.mjs`（glslSanity 新增数值字面量回归断言）· `docs/archive/version/v0-1-1.md`（新增）· 本日志。
+- **验证**：编译测试 25/25；无头 Chrome（SwiftShader）截图 + 控制台日志：修复前空白 → 修复后 5 组模型×特效组合全部完整渲染、shader 错误 0。v0.1.0 的「浏览器视觉验证」遗留就此闭环。
+- **推送**：`origin/main` + tag → https://github.com/Escapeey/HoloForge（超时需 VPN）。
 
 ## v0.1.0 — 统一 viewer（模型 × 特效运行时解耦）
 

@@ -344,7 +344,7 @@ function fieldGLSL(fd) {
 }
 
 function starGLSL(name, density, threshold) {
-  return `float ${name}(vec2 p){vec2 q=p*${f(density)}.,id=floor(q),f=fract(q);float first=9.,second=9.;for(int y=-1;y<=1;y++){for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 o=vec2(hash(id+g),hash(id+g+43.3));float d=length(g+o-f);if(d<first){second=first;first=d;}else second=min(second,d);}}float edge=1.-smoothstep(.01,.035,second-first);float sparse=step(${f(threshold)},hash(id+8.8));float twinkle=pow(.5+.5*sin(uTime*1.8+hash(id)*30.+uView.x*27.+uView.y*21.),6.);return edge*sparse*twinkle;}`;
+  return `float ${name}(vec2 p){vec2 q=p*${f(density)},id=floor(q),f=fract(q);float first=9.,second=9.;for(int y=-1;y<=1;y++){for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 o=vec2(hash(id+g),hash(id+g+43.3));float d=length(g+o-f);if(d<first){second=first;first=d;}else second=min(second,d);}}float edge=1.-smoothstep(.01,.035,second-first);float sparse=step(${f(threshold)},hash(id+8.8));float twinkle=pow(.5+.5*sin(uTime*1.8+hash(id)*30.+uView.x*27.+uView.y*21.),6.);return edge*sparse*twinkle;}`;
 }
 
 const GRID = 'float grid(vec2 p,float scale){vec2 g=abs(fract(p*scale)-.5);return max(smoothstep(.42,.5,g.x),smoothstep(.42,.5,g.y));}';

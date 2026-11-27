@@ -21,6 +21,9 @@ function glslSanity(name, src) {
   assert(typeof src === 'string' && src.length > 0, `${name} 为空`);
   assert(!/\$\{|\{\{/.test(src), `${name} 含未替换占位符`);
   const clean = src.replace(/\/\/[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  // 数值字面量不允许多个小数点（v0.1.1 回归：f() 已带小数点，模板再补 "." 会生成 "105.0."）
+  assert(!/\d\.\d*\./.test(clean), `${name} 含非法数值字面量（多个小数点）`);
+  assert(!/\.\./.test(clean), `${name} 含 ".."`);
   for (const [o, c] of [['{', '}'], ['(', ')'], ['[', ']']]) {
     const n = clean.split(o).length - clean.split(c).length;
     assert(n === 0, `${name} 括号不配平：'${o}' 差 ${n}`);
