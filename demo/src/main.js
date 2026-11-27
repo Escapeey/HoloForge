@@ -23,6 +23,7 @@ let renderer, composer, bloomPass;
 let root = null, face = null, uniforms = null, materials = [];
 let model = null;   // {id, json, gltf, textures}
 let effect = null;  // {id, json, compiled}
+let tuneBase = null, tuned = null, tuneSpecs = [], tuneTimer = 0; // 实时调参（v0.3.0）
 let modelList = [], effectList = [];
 let baseHalfH = 5.65;
 let dummyWhite, dummyClear;
@@ -64,14 +65,14 @@ async function loadEffect(id) {
   if (json.id !== id) throw Error(`effect.json 的 id "${json.id}" 与文件夹 "${id}" 不一致`);
   const compiled = compileEffect(json); // 校验失败会抛 EffectError（.errors 逐条原因）
   const prev = effect;
-  effect = {id, json, compiled};
+  effect = {id, json, compiled, base: json}; // base = 磁盘原始包，调参「恢复默认」的锚
   applyEffectUI(compiled);
   if (model) {
     try { rebuildMaterials(); }
     catch (err) {
       // 绑定失败回滚到旧特效：画面、滑杆、下拉框保持一致，不留半坏状态（v0.1.2）
       effect = prev;
-      if (prev) { applyEffectUI(prev.compiled); rebuildMaterials(); }
+      if (prev) { applyEffectUI(prev.compiled); rebuildMaterials(); buildTuning(); }
       throw err;
     }
   }
@@ -79,12 +80,130 @@ async function loadEffect(id) {
   $('effect-desc').textContent = compiled.description;
   $('effect-select').value = id;
   updateHash();
+  buildTuning();
 }
 
 function updateFoilOutput() {
   const it = effect?.compiled.intensity;
   const v = Number($('foil').value);
   $('foil-value').value = it?.format === 'number' ? v.toFixed(2) : Math.round(v * 100) + '%';
+}
+
+// ---------- 实时调参面板（v0.3.0） ----------
+// 滑条只改内存里的 effect.json 副本并重编译（复用切特效的同一条编译/绑定路径），
+// 不写回磁盘、不改 compile.js 契约；「复制参数」把调好的 JSON 交给用户回传烘焙。
+// 面板仅对 voronoi 场开放：其 field 参数语义明确（晶格/环带），其余特效场语义各异不套用。
+
+const TUNE_FIELDS = [
+  ['frequency', '晶格频率 FREQ', 0.2, 3, 0.01],
+  ['viewShift', '视角滑移 SHIFT', 0, 2, 0.01],
+  ['knee', '环带整形 KNEE', 0.1, 1, 0.01],
+  ['addX', 'X 渐变 ADDX', 0, 1, 0.01],
+  ['smooth', '边界平滑 SMOOTH', 0, 1, 0.01],
+  ['randomness', '晶格随机 RANDOM', 0, 1, 0.01],
+];
+
+// ramp 形如 [灰@0, 灰@start, …色停…, 灰@end, 灰@1] 时才可解出「环带」起止
+function bandOf(ramp) {
+  if (!Array.isArray(ramp) || ramp.length < 5) return null;
+  const n = ramp.length;
+  if (ramp[0][1] !== ramp[1][1] || ramp[n - 2][1] !== ramp[n - 1][1]) return null;
+  const start = ramp[1][0], end = ramp[n - 2][0];
+  if (!(end > start)) return null;
+  return {start, end, gray: ramp[0][1], inner: ramp.slice(2, n - 2).map(([t, c]) => [(t - start) / (end - start), c])};
+}
+const bandNow = () => bandOf(tuned.foil.ramp);
+function setBand(center, width) {
+  const b = bandNow();
+  if (!b) return;
+  const start = Math.max(0.02, center - width / 2), end = Math.min(0.98, center + width / 2);
+  if (end - start < 0.02) return;
+  const r = v => Math.round(v * 10000) / 10000;
+  tuned.foil.ramp = [[0, b.gray], [r(start), b.gray],
+    ...b.inner.map(([u, c]) => [r(start + u * (end - start)), c]), [r(end), b.gray], [1, b.gray]];
+}
+
+const tuneFmt = (key, v) => key.startsWith('band') ? v.toFixed(3) : key === 'opacity' ? v.toFixed(2) + '×' : v.toFixed(2);
+function tuneNote(msg) { $('tuning-note').textContent = msg ?? ''; }
+function refreshTuningJSON() {
+  $('tuning-json').value = JSON.stringify({id: tuned.id, foil: tuned.foil, bloom: tuned.bloom}, null, 2);
+}
+
+function buildTuning() {
+  const box = $('tuning');
+  tuneBase = effect?.base ?? effect?.json ?? null;
+  const field = tuneBase?.foil?.field;
+  if (!field || field.type !== 'voronoi') { box.hidden = true; tuned = null; tuneSpecs = []; return; }
+  tuned = structuredClone(tuneBase);
+  box.hidden = false;
+  tuneSpecs = [];
+  for (const [key, label, min, max, step] of TUNE_FIELDS)
+    if (key in field) tuneSpecs.push({key, label, min, max, step, get: () => tuned.foil.field[key], set: v => { tuned.foil.field[key] = v; }});
+  if (bandOf(tuneBase.foil.ramp)) {
+    tuneSpecs.push({key: 'bandCenter', label: '环带位置 CENTER', min: 0.3, max: 0.95, step: 0.005,
+      get: () => { const b = bandNow(); return (b.start + b.end) / 2; },
+      set: v => setBand(v, bandNow().end - bandNow().start)});
+    tuneSpecs.push({key: 'bandWidth', label: '环带宽度 WIDTH', min: 0.04, max: 0.6, step: 0.005,
+      get: () => { const b = bandNow(); return b.end - b.start; },
+      set: v => setBand((bandNow().start + bandNow().end) / 2, v)});
+  }
+  const baseOp = tuneBase.foil.opacity ?? {};
+  if (baseOp.subject > 0) tuneSpecs.push({key: 'opacity', label: '环色浓度 OPACITY', min: 0, max: 1.5, step: 0.01,
+    get: () => tuned.foil.opacity.subject / baseOp.subject,
+    set: v => { for (const k of Object.keys(baseOp)) tuned.foil.opacity[k] = Math.min(1, baseOp[k] * v); }});
+  tuneSpecs.push({key: 'bloom', label: '辉光强度 BLOOM', min: 0, max: 1, step: 0.01,
+    get: () => tuned.bloom.strength, set: v => { tuned.bloom.strength = v; }});
+
+  const grid = $('tuning-sliders');
+  grid.textContent = '';
+  for (const s of tuneSpecs) {
+    const label = document.createElement('label');
+    const span = document.createElement('span');
+    const out = document.createElement('output');
+    out.id = 'tuning-' + s.key + '-value';
+    span.append(s.label + ' ', out);
+    const input = document.createElement('input');
+    input.type = 'range'; input.id = 'tuning-' + s.key;
+    input.min = s.min; input.max = s.max; input.step = s.step;
+    input.value = s.get(); out.value = tuneFmt(s.key, s.get());
+    input.addEventListener('input', () => {
+      const v = Number(input.value);
+      s.set(v); out.value = tuneFmt(s.key, v);
+      refreshTuningJSON();
+      clearTimeout(tuneTimer);
+      tuneTimer = setTimeout(applyTuned, 60); // 拖动防抖：停下 60ms 才重编译
+    });
+    label.append(span, input);
+    grid.append(label);
+  }
+  refreshTuningJSON();
+  tuneNote('');
+}
+
+function syncTuningSliders() {
+  for (const s of tuneSpecs) {
+    const input = $('tuning-' + s.key);
+    if (!input) continue;
+    input.value = s.get();
+    $('tuning-' + s.key + '-value').value = tuneFmt(s.key, s.get());
+  }
+  refreshTuningJSON();
+}
+
+function applyTuned() {
+  if (!tuned || !model || !effect) return;
+  try {
+    const compiled = compileEffect(tuned);
+    effect = {id: effect.id, json: tuned, compiled, base: tuneBase};
+    // 不走 applyEffectUI：避免把 FOIL 滑杆重置回包默认值；bloom 单独同步
+    bloomPass.strength = compiled.bloom.strength;
+    bloomPass.radius = compiled.bloom.radius;
+    bloomPass.threshold = compiled.bloom.threshold;
+    rebuildMaterials();
+    pickNote('');
+  } catch (err) {
+    pickNote(err.errors ? '调参编译失败：' + err.errors.join('；') : '调参失败：' + err.message);
+  }
 }
 
 // ---------- 模型 ----------
@@ -394,6 +513,21 @@ function setupControls() {
       a.href = renderer.domElement.toDataURL('image/png');
       a.click();
     } catch { $('save').textContent = 'RETRY'; }
+  };
+
+  $('tuning-reset').onclick = () => {
+    if (!tuneBase) return;
+    tuned = structuredClone(tuneBase);
+    syncTuningSliders();
+    applyTuned();
+    tuneNote('已恢复 effect.json 默认参数');
+  };
+  $('tuning-copy').onclick = async () => {
+    const ta = $('tuning-json');
+    ta.focus(); ta.select();
+    let msg = '参数已选中，可手动复制';
+    try { await navigator.clipboard.writeText(ta.value); msg = '参数 JSON 已复制到剪贴板'; } catch { /* 非安全上下文等：保留选中 */ }
+    tuneNote(msg);
   };
 
   $('model-select').addEventListener('change', async () => {

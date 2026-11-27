@@ -21,7 +21,7 @@ holoforge/
 ├── effects/          # 特效包：经典镭射 / 粉钻 / 赛博霓虹 / 翡翠极光 / 古金 / 镭射晶格 + index.json
 ├── demo/             # 唯一演示入口：统一 viewer（选模型 × 选特效）+ 静态服务 + 实时索引
 ├── docs/             # 契约（card-json / effect-json）与架构 + archive/（版本回溯）
-├── tests/            # 特效编译测试（纯 Node）+ 模型×特效切换回归（无头 Chrome，自动跳过无 Chrome 环境）
+├── tests/            # 特效编译测试（纯 Node）+ 切换/调参回归（无头 Chrome，自动跳过无 Chrome 环境）
 └── tools/            # 本地便携 Blender（自动下载，不入库）
 ```
 
@@ -81,3 +81,4 @@ assets/my-card/
 - ✅ 资产集 → 无特效模型的流水线（含 Blender 场景与渲染）
 - ✅ 特效包与两个实时索引
 - ✅ 统一 viewer（模型/特效切换、effect.json → shader 运行时编译），见 `demo/README.md`
+- ✅ 特效调参面板（v0.3.0：voronoi 场滑条实时重编译，仅内存生效 + 参数 JSON 导出）

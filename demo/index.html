@@ -85,6 +85,16 @@
       <span>VIEW PITCH <output id="pitch-value">1°</output></span>
       <input id="pitch" type="range" min="-30" max="30" step="1" value="1">
     </label>
+    <details id="tuning" class="tuning" hidden>
+      <summary>特效调参 TUNING · 拖动即实时重编译（仅内存生效，不写回 effect.json）</summary>
+      <div id="tuning-sliders" class="tuning-grid"></div>
+      <div class="tuning-actions">
+        <button id="tuning-reset" type="button">恢复默认</button>
+        <button id="tuning-copy" type="button">复制参数</button>
+        <span id="tuning-note" role="status"></span>
+      </div>
+      <textarea id="tuning-json" readonly rows="7" spellcheck="false" aria-label="当前调参 JSON（只读）"></textarea>
+    </details>
   </section>
 
   <script type="module" src="./src/main.js"></script>

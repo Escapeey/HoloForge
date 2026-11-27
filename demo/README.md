@@ -48,6 +48,10 @@ demo/
 - **GYRO**：手机陀螺仪驱动虚拟视角（需 HTTPS 安全上下文，iOS 会弹运动权限）。
 - **滑杆**：强度（由特效包定义 label/范围/默认值）、主体缩放/深度、背景深度、视角 yaw/pitch。
   视差与安全区初值来自 model.json —— 它们属于"这张卡是什么"，不属于"怎么闪"。
+- **特效调参 TUNING**（v0.3.0 起，仅 voronoi 场特效显示）：晶格频率/视角滑移/环带整形/X 渐变/
+  边界平滑/晶格随机 + 环带位置/宽度 + 环色浓度 + 辉光强度，拖动即防抖实时重编译。
+  **仅内存生效，不写回 effect.json**；「恢复默认」回到包默认，「复制参数」导出当前
+  {id, foil, bloom} JSON，回传后可烘焙进特效包（下一个 bugfix）。
 - 特效包校验失败时拒绝切换并在页面列出逐条原因；模型/特效契约见
   [docs/card-json.md](../docs/card-json.md)、[docs/effect-json.md](../docs/effect-json.md)。
 
@@ -56,5 +60,7 @@ demo/
 - 编译测试（不依赖浏览器）：`node tests/effects-compile.test.mjs`；
 - 切换回归（v0.1.2 起）：`node tests/viewer-switch.test.mjs` —— 自起服务与无头 Chrome，
   真实切换 3 模型 × 6 特效并断言绑定成功；需要系统 Chrome 与 Node ≥ 22，找不到 Chrome 自动跳过。
+- 调参回归（v0.3.0 起）：`node tests/viewer-tuning.test.mjs` —— 面板显隐、拖滑条 → shader
+  字面量真实变化、FOIL 不被重置、恢复默认/复制参数；同样自起服务与无头 Chrome、自动跳过。
 旧版单卡 viewer 已移入仓库根的 `_archive/`（仅本地保留），其 shader 数学被移植进
 compile.js，classic-holo 包与原版逐像素对齐。

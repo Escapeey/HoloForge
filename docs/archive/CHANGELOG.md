@@ -20,6 +20,7 @@
 
 | 版本 | 日期 | 摘要 | 变更文档 | commit 位置 |
 | --- | --- | --- | --- | --- |
+| v0.3.0 | 2026-11-27 | 中版本：特效调参面板（voronoi 场 10 条滑条实时重编译，仅内存生效不写回 effect.json；恢复默认 + 复制参数 JSON；新增 17 项调参回归） | [v0-3-0.md](version/v0-3-0.md) | tag `v0.3.0`（单提交，`git rev-parse v0.3.0^{commit}`） |
 | v0.2.2 | 2026-11-27 | bugfix：「镭射晶格」放大为超大单环（frequency 0.3 + viewShift 0.4 几何保证：任何视角只露同一个圈的一段弧；仅 effect.json 调参） | [v0-2-2.md](version/v0-2-2.md) | tag `v0.2.2`（单提交，`git rev-parse v0.2.2^{commit}`） |
 | v0.2.1 | 2026-11-27 | bugfix：「镭射晶格」画面泛白 + 镭射圈过小；bloom 阈值 1.0 去白纱、screen→overlay + 中性灰 ramp、宽幅环带（仅 effect.json，旧包逐字节不变） | [v0-2-1.md](version/v0-2-1.md) | tag `v0.2.1`（单提交，`git rev-parse v0.2.1^{commit}`） |
 | v0.2.0 | 2026-11-27 | 中版本：新特效「镭射晶格」（移植 Blender 节点图 BV1UuLU6sEnB）；契约扩展 voronoi 场 + addX/knee 后处理（旧包逐字节不变） | [v0-2-0.md](version/v0-2-0.md) | tag `v0.2.0`（单提交，`git rev-parse v0.2.0^{commit}`） |
@@ -27,6 +28,22 @@
 | v0.1.1 | 2026-11-27 | bugfix：闪星函数数值字面量 `105.0.` 致全部 shader 编译失败（卡片空白）；补数值字面量回归测试 + 无头 Chrome 视觉验证 | [v0-1-1.md](version/v0-1-1.md) | tag `v0.1.1`（单提交，`git rev-parse v0.1.1^{commit}`） |
 | v0.1.0 | 2026-11-27 | 统一 viewer：模型 × 特效运行时解耦（effect.json → shader 编译）+ 契约文档与编译测试 | [v0-1-0.md](version/v0-1-0.md) | tag `v0.1.0`（单提交，`git rev-parse v0.1.0^{commit}`） |
 | v0.0.1 | 2026-11-27 | 架构整改：资产集 → 解耦模型流水线 + 唯一 demo；建立版本回溯体系 | [v0-0-1.md](version/v0-0-1.md) | `2f9d129`（架构）+ tag `v0.0.1`（回溯体系） |
+
+## v0.3.0 — 中版本：特效调参面板（滑条实时重编译，仅内存生效）
+
+- **时间点**：2026-11-27 17:57 +08:00 — v0.3.0 提交（demo 调参面板 + 调参回归测试 + 文档同 commit，tag `v0.3.0`）。
+- **回溯文档**：[docs/archive/version/v0-3-0.md](version/v0-3-0.md)（六回溯点全文，含 10 条滑条清单与语义）。
+- **git commit 信息**：“v0.3.0: 特效调参面板 —— voronoi 场滑条拖动实时重编译（仅内存生效，不写回 effect.json；恢复默认 + 复制参数）”；
+  单提交版本，commit 位置以 tag 为锚：`git rev-parse v0.3.0^{commit}`。
+- **改动关键路径**：`demo/index.html`（tuning 折叠面板）· `demo/style.css`（面板栅格与样式）·
+  `demo/src/main.js`（tuned 深拷贝 + 60ms 防抖重编译 + 环带 ramp 反解 + reset/copy）·
+  `tests/viewer-tuning.test.mjs`（新增 17 项）· `README.md` · `demo/README.md` ·
+  `docs/archive/version/v0-3-0.md`（新增）· 本日志。
+  **compile.js / effects/* / models/* 零改动**；旧 5 包 GLSL 逐字节不变。
+- **验证**：编译测试 **33/33**；切换测试 **22/22**；调参测试 **17/17**（面板显隐、shader 字面量
+  真实变化、FOIL 不重置、恢复默认、复制参数、无 shader 错误）；无头 Chrome 两截图
+  （frequency 1.2 多环对照 / 宽环带 + 大滑移倾斜视角）确认滑条视觉生效。
+- **推送**：`origin/main` + tag → https://github.com/Escapeey/HoloForge（超时需 VPN；v0.2.1/v0.2.2 同待推）。
 
 ## v0.2.2 — bugfix：「镭射晶格」放大为超大单环（任何视角只露一段弧）
 
