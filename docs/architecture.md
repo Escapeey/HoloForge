@@ -26,9 +26,9 @@ assets/<id>/                 pipeline/                     models/<id>/
 | `pipeline/` | 构建器：Python + Pillow，可选 Blender 阶段 | ✅ |
 | `models/` | 输出：无特效模型（`card.glb` + `layers/` + `model.json`）+ `index.json` | ✅ 已构建的模型随仓库分发，demo 开箱即用 |
 | `effects/` | 特效包：纯数据 `effect.json` + `index.json` | ✅ |
-| `demo/` | 唯一演示入口：静态服务 + 实时索引（viewer 见 `demo/README.md`） | ✅（`certs/`、`node_modules/` 除外） |
+| `demo/` | 唯一演示入口：统一 viewer（选模型 × 选特效）+ 静态服务 + 实时索引（见 `demo/README.md`） | ✅（`certs/`、`node_modules/` 除外） |
 | `docs/` | 契约与架构文档；`archive/` 版本回溯（CHANGELOG.md + version/vX-Y-Z.md，约定见 CHANGELOG 头部） | ✅ |
-| `tests/` | 流水线测试 | ✅ |
+| `tests/` | 流水线测试 + 特效编译测试（`node tests/effects-compile.test.mjs`，纯 Node） | ✅ |
 | `tools/` | 本地便携 Blender（`--download-blender` 自动安装，SHA-256 校验） | ❌ 约 1.3 GB，不入库 |
 | `_archive/` | 整改前的旧版 demo 与一次性脚本，仅本地保留 | ❌ |
 
@@ -46,8 +46,9 @@ assets/<id>/                 pipeline/                     models/<id>/
 
 **特效包是纯数据。** `effects/<id>/effect.json` 描述箔面场（field/ramp/blend）、文字处理、
 闪光（glints）、卡边、背面、金色与泛光；由 viewer 在运行时编译成 shader
-（规划位置 `demo/src/effects/compile.js`，校验也在那里）。同一模型可配任意特效，
-同一特效可用于任意模型。
+（`demo/src/effects/compile.js`，校验也在那里；契约见 [effect-json.md](effect-json.md)）。
+特效参数烘焙为 GLSL 常量（切特效 = 重新编译），模型参数与动态量留作 uniform 由
+`demo/src/main.js` 绑定。同一模型可配任意特效，同一特效可用于任意模型。
 
 **两个清单是 demo 的菜单。** `models/index.json` 与 `effects/index.json` 由
 `pipeline/manifest.py` 在构建时刷新，也由 `demo/server.mjs` 在请求时实时生成（规则一致）。

@@ -19,9 +19,9 @@ holoforge/
 ├── pipeline/         # 构建器：prepare → validate → model → index →（可选）Blender
 ├── models/           # 输出：无特效模型 + index.json（已构建，随仓库分发）
 ├── effects/          # 特效包：经典镭射 / 粉钻 / 赛博霓虹 / 翡翠极光 / 古金 + index.json
-├── demo/             # 唯一演示入口：静态服务 + 实时索引（viewer 搭建中，见 demo/README.md）
-├── docs/             # 契约与架构 + archive/（版本回溯：CHANGELOG + 变更文档）
-├── tests/            # 流水线测试
+├── demo/             # 唯一演示入口：统一 viewer（选模型 × 选特效）+ 静态服务 + 实时索引
+├── docs/             # 契约（card-json / effect-json）与架构 + archive/（版本回溯）
+├── tests/            # 流水线测试 + 特效编译测试（node tests/effects-compile.test.mjs）
 └── tools/            # 本地便携 Blender（自动下载，不入库）
 ```
 
@@ -49,7 +49,9 @@ npm start                # http://127.0.0.1:4173
 ```
 
 服务器把 `models/`、`effects/` 挂到 `/models/*`、`/effects/*`，并实时生成两个索引 ——
-新构建的模型、新放入的特效包立即出现在菜单里。
+新构建的模型、新放入的特效包立即出现在菜单里。页面里选模型 × 选特效，
+拖拽旋转、滚轮缩放、F 翻面、R 复位，支持 AUTO / GYRO（手机陀螺仪，需 HTTPS）/ SAVE / FULL。
+URL `#<model>/<effect>` 可直达组合。
 
 > Windows 注意：若 `python` 打开的是 Microsoft Store 别名，请用完整安装路径，例如
 > `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`。
@@ -63,7 +65,8 @@ assets/my-card/
                      # 边框可选、从不生成。中文文件名（主体/背景/线稿/边框…）自动识别
 ```
 
-字段与图层契约见 [docs/card-json.md](docs/card-json.md)，数据流与解耦边界见
+字段与图层契约见 [docs/card-json.md](docs/card-json.md)，特效包契约见
+[docs/effect-json.md](docs/effect-json.md)，数据流与解耦边界见
 [docs/architecture.md](docs/architecture.md)。
 
 ## 仓库说明
@@ -77,4 +80,4 @@ assets/my-card/
 
 - ✅ 资产集 → 无特效模型的流水线（含 Blender 场景与渲染）
 - ✅ 特效包与两个实时索引
-- 🚧 统一 viewer（模型/特效切换、effect.json → shader 编译）—— 解耦阶段，见 `demo/README.md`
+- ✅ 统一 viewer（模型/特效切换、effect.json → shader 运行时编译），见 `demo/README.md`

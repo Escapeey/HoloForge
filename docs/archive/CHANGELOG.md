@@ -20,7 +20,18 @@
 
 | 版本 | 日期 | 摘要 | 变更文档 | commit 位置 |
 | --- | --- | --- | --- | --- |
+| v0.1.0 | 2026-11-27 | 统一 viewer：模型 × 特效运行时解耦（effect.json → shader 编译）+ 契约文档与编译测试 | [v0-1-0.md](version/v0-1-0.md) | tag `v0.1.0`（单提交，`git rev-parse v0.1.0^{commit}`） |
 | v0.0.1 | 2026-11-27 | 架构整改：资产集 → 解耦模型流水线 + 唯一 demo；建立版本回溯体系 | [v0-0-1.md](version/v0-0-1.md) | `2f9d129`（架构）+ tag `v0.0.1`（回溯体系） |
+
+## v0.1.0 — 统一 viewer（模型 × 特效运行时解耦）
+
+- **时间点**：2026-11-27 10:25 +08:00 — v0.1.0 提交（代码 + 文档同 commit，tag `v0.1.0`）。
+- **回溯文档**：[docs/archive/version/v0-1-0.md](version/v0-1-0.md)（六回溯点全文）。
+- **git commit 信息**：“v0.1.0: 统一 viewer —— 模型 × 特效运行时解耦（effect.json → shader 编译）”；
+  单提交版本，commit 位置以 tag 为锚：`git rev-parse v0.1.0^{commit}`。
+- **改动关键路径**：`demo/index.html` · `demo/style.css` · `demo/src/main.js` · `demo/src/effects/compile.js` · `tests/effects-compile.test.mjs` · `docs/effect-json.md`（新增）；`README.md` · `demo/README.md` · `docs/architecture.md`（同步）。
+- **验证**：编译测试 25/25 通过；`node --check` 通过；HTTPS 冒烟 12 URL 全 200。浏览器视觉验证留待人工（见变更文档遗留事项）。
+- **推送**：`origin/main` + tag → https://github.com/Escapeey/HoloForge（需 VPN）。
 
 ## v0.0.1 — 架构整改 + 版本回溯体系
 
