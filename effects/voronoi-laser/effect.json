@@ -3,15 +3,15 @@
   "id": "voronoi-laser",
   "name": "镭射晶格",
   "nameEn": "Voronoi Laser",
-  "description": "超大沃罗诺伊晶格（格宽 3.3 倍卡面、环径约 2.4 倍卡宽）：任何视角下整卡只露出同一个镭射圈的一小段弧，蓝→绿→品红环带随视角轻微滑动。中性灰 ramp + overlay 混色：环外恒等不扰画面。移植自 Blender 节点图（BV1UuLU6sEnB），环径/混色/辉光按观感调校。",
+  "description": "超大沃罗诺伊晶格（格宽 3.3 倍卡面、环径约 2.4 倍卡宽）：环心轻微随机抖动 + 较大视角滑移，蓝→绿→品红宽环带随视角明显滑动，极限倾角可见邻环弧段；满浓度环色 + 中性灰 ramp + overlay 混色：环外恒等不扰画面。移植自 Blender 节点图（BV1UuLU6sEnB），观感参数由用户滑条调参定稿（v0.3.2 烘焙）。",
   "order": 6,
   "intensity": {"label": "FOIL", "default": 0.7, "min": 0, "max": 1.2, "format": "percent"},
   "foil": {
-    "field": {"type": "voronoi", "frequency": 0.3, "randomness": 0, "smooth": 0, "viewShift": 0.4, "addX": 0, "knee": 0.7},
+    "field": {"type": "voronoi", "frequency": 0.3, "randomness": 0.24, "smooth": 0, "viewShift": 0.89, "addX": 0, "knee": 0.7},
     "phase": {"stretch": 1, "noiseScale": 5, "noiseAmount": 0, "offset": 0},
-    "ramp": [[0, "#808080"], [0.7, "#808080"], [0.745, "#003dff"], [0.79, "#70ff58"], [0.835, "#d8254b"], [0.885, "#808080"], [1, "#808080"]],
+    "ramp": [[0, "#808080"], [0.67, "#808080"], [0.7296, "#003dff"], [0.7892, "#70ff58"], [0.8488, "#d8254b"], [0.915, "#808080"], [1, "#808080"]],
     "blend": "overlay",
-    "opacity": {"subject": 0.75, "background": 0.8, "frame": 0.8}
+    "opacity": {"subject": 1, "background": 1, "frame": 1}
   },
   "text": {"mode": "foil", "foil": 0.5},
   "glints": [
@@ -27,5 +27,5 @@
     "sheen": 0.15
   },
   "gold": "#bfa26b",
-  "bloom": {"strength": 0.22, "radius": 0.4, "threshold": 1.0}
+  "bloom": {"strength": 0.3, "radius": 0.4, "threshold": 1.0}
 }

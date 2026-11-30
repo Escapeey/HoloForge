@@ -20,6 +20,7 @@
 
 | 版本 | 日期 | 摘要 | 变更文档 | commit 位置 |
 | --- | --- | --- | --- | --- |
+| v0.3.2 | 2026-11-30 | bugfix：「镭射晶格」观感定稿——用户滑条调参回传 JSON 烘焙进 effect.json（randomness 0.24 / viewShift 0.89 / 环带加宽 / 满浓度 / bloom 0.3；单环保证有意放宽） | [v0-3-2.md](version/v0-3-2.md) | tag `v0.3.2`（单提交，`git rev-parse v0.3.2^{commit}`） |
 | v0.3.1 | 2026-11-30 | bugfix：调参单屏布局——面板可见时整页锁 100vh，滑杆整体变渲染区右侧竖栏（窄屏底栏），拖滑条不再滚页丢渲染区；修复竖栏滚动锚定吞首行 | [v0-3-1.md](version/v0-3-1.md) | tag `v0.3.1`（单提交，`git rev-parse v0.3.1^{commit}`） |
 | v0.3.0 | 2026-11-27 | 中版本：特效调参面板（voronoi 场 10 条滑条实时重编译，仅内存生效不写回 effect.json；恢复默认 + 复制参数 JSON；新增 17 项调参回归） | [v0-3-0.md](version/v0-3-0.md) | tag `v0.3.0`（单提交，`git rev-parse v0.3.0^{commit}`） |
 | v0.2.2 | 2026-11-27 | bugfix：「镭射晶格」放大为超大单环（frequency 0.3 + viewShift 0.4 几何保证：任何视角只露同一个圈的一段弧；仅 effect.json 调参） | [v0-2-2.md](version/v0-2-2.md) | tag `v0.2.2`（单提交，`git rev-parse v0.2.2^{commit}`） |
@@ -29,6 +30,21 @@
 | v0.1.1 | 2026-11-27 | bugfix：闪星函数数值字面量 `105.0.` 致全部 shader 编译失败（卡片空白）；补数值字面量回归测试 + 无头 Chrome 视觉验证 | [v0-1-1.md](version/v0-1-1.md) | tag `v0.1.1`（单提交，`git rev-parse v0.1.1^{commit}`） |
 | v0.1.0 | 2026-11-27 | 统一 viewer：模型 × 特效运行时解耦（effect.json → shader 编译）+ 契约文档与编译测试 | [v0-1-0.md](version/v0-1-0.md) | tag `v0.1.0`（单提交，`git rev-parse v0.1.0^{commit}`） |
 | v0.0.1 | 2026-11-27 | 架构整改：资产集 → 解耦模型流水线 + 唯一 demo；建立版本回溯体系 | [v0-0-1.md](version/v0-0-1.md) | `2f9d129`（架构）+ tag `v0.0.1`（回溯体系） |
+
+## v0.3.2 — bugfix：「镭射晶格」观感定稿（用户调参烘焙）
+
+- **时间点**：2026-11-30 10:18 +08:00 — v0.3.2 提交（仅特效包数据 + 索引文案 + 文档同 commit，tag `v0.3.2`）。
+- **回溯文档**：[docs/archive/version/v0-3-2.md](version/v0-3-2.md)（六回溯点全文，含 v0.3.1→v0.3.2 参数 diff 表）。
+- **git commit 信息**：“v0.3.2: 『镭射晶格』观感定稿 —— 用户滑条调参烘焙进 effect.json（randomness 0.24 + viewShift 0.89 + 宽环带满浓度，单环保证有意放宽）”；
+  单提交版本，commit 位置以 tag 为锚：`git rev-parse v0.3.2^{commit}`。
+- **改动关键路径**：`effects/voronoi-laser/effect.json`（field/ramp/opacity/bloom/description）·
+  `effects/index.json`（description 逐字同步）· `README.md` · `demo/README.md` ·
+  `docs/archive/version/v0-3-2.md`（新增）· 本日志。
+  **compile.js / viewer / 测试代码 / models/* 零改动**；旧 5 包 GLSL 逐字节不变。
+- **验证**：编译 **33/33**、切换 **22/22**、调参 **18/18**；无头 Chrome 三截图
+  （mega-diancie 正面 / yaw45·pitch30 / mecha-koi yaw−25·pitch15）确认烘焙默认观感：
+  宽环带随视角明显滑动、无泛白，极限倾角邻环弧段为用户定稿取向。
+- **推送**：`origin/main` + tag → https://github.com/Escapeey/HoloForge。
 
 ## v0.3.1 — bugfix：调参单屏布局（滑条栏与渲染区恒同屏）
 
