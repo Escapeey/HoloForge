@@ -133,9 +133,14 @@ function buildTuning() {
   const box = $('tuning');
   tuneBase = effect?.base ?? effect?.json ?? null;
   const field = tuneBase?.foil?.field;
-  if (!field || field.type !== 'voronoi') { box.hidden = true; tuned = null; tuneSpecs = []; return; }
+  if (!field || field.type !== 'voronoi') {
+    box.hidden = true; document.body.classList.remove('tuning-open');
+    tuned = null; tuneSpecs = []; return;
+  }
   tuned = structuredClone(tuneBase);
   box.hidden = false;
+  box.open = true; // 单屏侧栏模式下滑条直接可见，无需再点折叠
+  document.body.classList.add('tuning-open');
   tuneSpecs = [];
   for (const [key, label, min, max, step] of TUNE_FIELDS)
     if (key in field) tuneSpecs.push({key, label, min, max, step, get: () => tuned.foil.field[key], set: v => { tuned.foil.field[key] = v; }});

@@ -99,9 +99,18 @@ const evaluate = async expression => {
 // 页面内探针
 const panelState = () => evaluate(`({
   hidden: document.getElementById('tuning').hidden,
+  cls: document.body.classList.contains('tuning-open'),
   sliders: document.querySelectorAll('#tuning-sliders input').length,
   freq: Number(document.getElementById('tuning-frequency')?.value ?? NaN),
 })`);
+const layoutState = () => evaluate(`(() => {
+  const inputs = [...document.querySelectorAll('#tuning-sliders input')];
+  const stage = document.getElementById('stage').getBoundingClientRect();
+  return {cls: document.body.classList.contains('tuning-open'), vh: innerHeight,
+    stageTop: stage.top, stageBottom: stage.bottom,
+    firstTop: inputs[0].getBoundingClientRect().top,
+    lastBottom: inputs[inputs.length - 1].getBoundingClientRect().bottom};
+})()`);
 const frontShader = () => evaluate(`(() => {
   let s = '';
   window.__holo.root.traverse(ob => { if (ob.isMesh && ob.material?.fragmentShader?.includes('tSubject')) s = ob.material.fragmentShader; });
@@ -146,15 +155,19 @@ try {
   ok('voronoi-laser 面板可见', st.hidden === false);
   ok('滑条数量 ≥ 8（field 6 + 环带 2 + 浓度 + 辉光）', st.sliders >= 8, '实际 ' + st.sliders);
   ok('frequency 滑条初值 = 包默认 0.3', Math.abs(st.freq - 0.3) < 1e-9, '实际 ' + st.freq);
+  const lay = await layoutState();
+  ok('单屏模式：渲染区与全部滑条同屏（无需滚页）',
+    lay.cls && lay.stageTop >= 0 && lay.stageBottom <= lay.vh + 1 && lay.firstTop >= 0 && lay.lastBottom <= lay.vh + 1,
+    JSON.stringify(lay));
 
   const sw1 = await switchEffect('classic-holo');
   ok('切到 classic-holo 成功', sw1.ok, sw1.reason);
   st = await panelState();
-  ok('非 voronoi 场面板隐藏', st.hidden === true);
+  ok('非 voronoi 场面板隐藏且退出单屏模式', st.hidden === true && st.cls === false);
   const sw2 = await switchEffect('voronoi-laser');
   ok('切回 voronoi-laser 成功', sw2.ok, sw2.reason);
   st = await panelState();
-  ok('切回后面板恢复且参数重置为包默认', st.hidden === false && Math.abs(st.freq - 0.3) < 1e-9, JSON.stringify(st));
+  ok('切回后面板恢复且参数重置为包默认', st.hidden === false && st.cls === true && Math.abs(st.freq - 0.3) < 1e-9, JSON.stringify(st));
 
   await setSlider('foil', 0.9);
   const shader0 = await frontShader();

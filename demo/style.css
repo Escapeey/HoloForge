@@ -58,6 +58,16 @@ h1{margin:0;max-width:520px;font-size:clamp(44px,4.6vw,80px);font-weight:850;lin
 .tuning-actions button:hover{background:var(--ink);color:#fff}
 #tuning-note{font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--muted);padding:0 8px}
 #tuning-json{display:block;width:100%;margin-top:10px;font:10px/1.5 ui-monospace,Consolas,monospace;color:#444;background:var(--soft);border:1px solid #e0e0e0;padding:8px;resize:vertical}
+/* 调参单屏模式（v0.3.1）：面板可见时 body 锁 100vh，controls 整体变为渲染区右侧竖栏，
+   滑条与卡片恒同屏；竖栏内容超高时仅竖栏内部滚动，渲染区不被推走。 */
+body.tuning-open{height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,26vw,360px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"topbar topbar" "main controls";column-gap:clamp(22px,3vw,48px);padding-bottom:0}
+body.tuning-open .topbar{grid-area:topbar}
+body.tuning-open main{grid-area:main;width:auto;min-height:0;height:100%;margin:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+body.tuning-open .identity{align-self:center}
+body.tuning-open .display{height:100%;min-height:0}
+body.tuning-open .controls{grid-area:controls;width:auto;margin:0;padding:4px 0 18px;grid-template-columns:1fr 1fr;gap:18px 22px;align-content:start;min-height:0;overflow-y:auto;overflow-anchor:none}
+body.tuning-open .tuning-grid{grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:12px}
+body.tuning-open #tuning-json{height:110px;resize:none}
 input[type="range"]{--value:50%;appearance:none;-webkit-appearance:none;display:block;width:100%;height:18px;margin:10px 0 0;background:transparent;cursor:pointer}
 input[type="range"]::-webkit-slider-runnable-track{height:2px;background:#d7d7d7}
 input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6px;border:0;border-radius:50%;background:#111}
@@ -84,5 +94,27 @@ input[type="range"]::-moz-range-thumb{width:14px;height:14px;border:0;border-rad
   .view-label{top:6px}
   .controls{grid-template-columns:1fr;gap:17px}
   .tuning-grid{grid-template-columns:1fr;gap:17px}
+}
+@media(max-width:900px){
+  body.tuning-open{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"topbar" "main" "controls";column-gap:0}
+  body.tuning-open main{grid-template-columns:minmax(210px,30%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  body.tuning-open .identity{padding:8px 12px 0 0;align-self:center}
+  body.tuning-open h1{font-size:28px}
+  body.tuning-open .collection,body.tuning-open .effect-desc{display:none}
+  body.tuning-open .pickers{margin-top:12px;grid-template-columns:1fr}
+  body.tuning-open .actions{margin-top:10px}
+  body.tuning-open .display{height:100%;min-height:0}
+  body.tuning-open .controls{max-height:40vh;grid-template-columns:1fr 1fr;gap:14px 20px;padding-bottom:12px}
+  body.tuning-open .tuning-grid{grid-template-columns:1fr 1fr;gap:14px 20px}
+  body.tuning-open #tuning-json{height:70px}
+}
+@media(max-width:520px){
+  body.tuning-open main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  body.tuning-open .identity{padding:6px 0 0;align-self:start}
+  body.tuning-open .kicker,body.tuning-open h1,body.tuning-open .effect-info{display:none}
+  body.tuning-open .pickers{margin-top:0;grid-template-columns:1fr 1fr}
+  body.tuning-open .actions{margin-top:6px}
+  body.tuning-open .controls{grid-template-columns:1fr;max-height:45vh}
+  body.tuning-open .tuning-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
